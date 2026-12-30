@@ -1,3 +1,5 @@
+> **Audit note:** This is a concept/prototype description; the current implementation uses synthetic/local demonstration data. Synthetic farm zones and readings; no hardware integration or real environmental control. See [LABS_AUDIT.md](LABS_AUDIT.md) for verified scope.
+
 # UrbanHarvest - Technical Abstract
 
 ## Problem Statement

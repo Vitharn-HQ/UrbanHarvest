@@ -8,10 +8,17 @@ import numpy as np
 
 app = FastAPI(title="UrbanHarvest API", version="1.0.0")
 
+@app.middleware("http")
+async def mark_demo(request, call_next):
+    response = await call_next(request)
+    response.headers["X-Vitharn-Demo"] = "synthetic"
+    return response
+
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
-    allow_credentials=True,
+    allow_origins=["http://127.0.0.1:5173", "http://localhost:5173", "http://127.0.0.1:4173", "http://localhost:4173"],
+    allow_credentials=False,
     allow_methods=["*"],
     allow_headers=["*"],
 )
@@ -146,7 +153,7 @@ class ControlRequest(BaseModel):
 
 @app.get("/")
 async def root():
-    return {"message": "UrbanHarvest API - Vertical Farming Automation Dashboard"}
+    return {"message": "UrbanHarvest API - Vertical Farming Automation Dashboard (synthetic demo)"}
 
 @app.get("/zones")
 async def get_zones():
@@ -227,4 +234,4 @@ async def get_growth_data(zone_id: int):
 
 if __name__ == "__main__":
     import uvicorn
-    uvicorn.run(app, host="0.0.0.0", port=8015)
+    uvicorn.run(app, host="127.0.0.1", port=8015)
